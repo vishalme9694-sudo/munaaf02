@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRADING EXPERT - Telugu Stock Market Community</title>
+  <meta property="og:title" content="Stock Market Analysis - Telugu Trader">
+  <meta property="og:description" content="Daily Market Updates & Educational Content in Telugu & English">
+  <meta property="og:type" content="website">
+
+  <style>
+    /* Reset & Core Setup */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-main: #080d14;
+      --card-bg: rgba(16, 24, 38, 0.75);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --telegram-blue: #0088cc;
+      --telegram-blue-hover: #0099e6;
+      --accent-gold: #ffc107;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 50% 0%, rgba(0, 136, 204, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 193, 7, 0.05) 0px, transparent 50%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Announcement Bar */
+    .top-bar {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #00e676;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00e676;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .top-bar span {
+      color: var(--telegram-blue-hover);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Profile Section */
+    .profile-card {
+      text-align: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      padding: 28px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .img-box {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 16px auto;
+      border-radius: 50%;
+      border: 2px solid var(--telegram-blue);
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(0,136,204,0.3), transparent);
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 136, 204, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .sub {
+      color: var(--accent-gold);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    /* Stats Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 14px 8px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .box h2 {
+      color: var(--accent-gold);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .box p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Telegram Colored Call to Action Button */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin: 20px 0;
+      padding: 18px;
+      background: linear-gradient(135deg, #0088cc 0%, #00a6ff 100%);
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+      transition: all 0.2s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+    }
+
+    /* Benefits List */
+    .points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .point {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-wrapper {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(0, 136, 204, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-wrapper svg {
+      width: 18px;
+      height: 18px;
+      fill: #38bdf8;
+    }
+
+    .point-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .point-text strong {
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .point-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Footer & Legal Tabs */
+    .legal {
+      margin-top: 32px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-weight: 600;
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .tab.active {
+      color: var(--accent-gold);
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .info {
+      display: none;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .info.active {
+      display: block;
+    }
+
+    .info a {
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1723778425440096');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1723778425440096&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="live-dot"></div>
+    <span>తెలుగు ట్రేడర్స్ కోసం:</span> Daily Nifty & BankNifty Live Analysis
+  </div>
+
+  <div class="container">
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="img-box">
+        <img src="mnf.jpg" alt="munaaf">
+      </div>
+      <span class="badge">Verified Analyst</span>
+      <h1>TRADE WITH MUNAAF </h1>
+      <p class="sub">Market Analyst & Educator</p>
+      <p class="desc">స్టాక్ మార్కెట్ ట్రేడింగ్ సులభమైన తెలుగు మరియు English లో నేర్చుకోండి. రోజూ మార్కెట్ అప్‌డేట్స్ కోసం జాయిన్ అవ్వండి.</p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats">
+      <div class="box">
+        <h2>6+</h2>
+        <p>సంవత్సరాల అనుభవం</p>
+      </div>
+      <div class="box">
+        <h2>10K+</h2>
+        <p>సభ్యులు (Members)</p>
+      </div>
+      <div class="box">
+        <h2>Daily</h2>
+        <p>లైవ్ అప్‌డేట్స్</p>
+      </div>
+    </div>
+
+    <!-- Main Call To Action Button (Telegram Blue Theme) -->
+    <a href="https://t.me/+l6z8qMY2kmtmMzk1" class="btn" id="ctaBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+      JOIN FREE TELEGRAM (ఉచితంగా జాయిన్ అవ్వండి)
+    </a>
+
+    <!-- Key Benefits Section -->
+    <div class="points">
+      <div class="point">
+        <div class="icon-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zM16.2 13H19v6h-2.8z"/></svg>
+        </div>
+        <div class="point-text">
+          <strong>డైలీ ఇంట్రాడే ఎనాలసిస్ (Intraday Levels)</strong>
+          <span>Key Support & Resistance Levels</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="icon-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+        </div>
+        <div class="point-text">
+          <strong>నిఫ్టీ & బ్యాంక్ నిఫ్టీ (Nifty & BankNifty)</strong>
+          <span>Pre-market analysis & trade setups</span>
+        </div>
+      </div>
+
+      <div class="point">
+        <div class="icon-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.97 12L12 16.39 20.03 12 12 7.61 3.97 12zM12 18a8.95 8.95 0 00-6.16 2.45l1.41 1.41C8.61 20.5 10.24 20 12 20s3.39.5 4.75 1.86l1.41-1.41A8.95 8.95 0 0012 18z"/></svg>
+        </div>
+        <div class="point-text">
+          <strong>ఫ్రీ లర్నింగ్ కంటెంట్ (Free Learning)</strong>
+          <span>Educational Trading Content & Price Action</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal / Footer Tabs -->
+    <div class="legal">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('p', this)">Privacy Policy</button>
+        <button class="tab" onclick="showTab('d', this)">Disclaimer</button>
+        <button class="tab" onclick="showTab('t', this)">Terms</button>
+      </div>
+
+      <div class="info active" id="p">
+        మేము ఎనలిటిక్స్ కోసం Meta Pixel ని ఉపయోగిస్తాము. ఎలాంటి వ్యక్తిగత ఆర్థిక సమాచారాన్ని సేకరించము.<br>
+        Ads by <a href="https://t.me/srsagency" target="_blank" rel="noopener">SRS Ads</a>
+      </div>
+
+      <div class="info" id="d">
+        <strong>డిస్క్లైమర్:</strong> మేము SEBI రిజిస్టర్డ్ కాదు. ఈ పేజీ కేవలం విద్యా ప్రయోజనాల (Educational Purpose) కోసం మాత్రమే. ట్రేడింగ్ ప్రమాదకరమైనది, మీ స్వంత రిస్క్‌తో వ్యాపారం చేయండి.
+      </div>
+
+      <div class="info" id="t">
+        పాల్గొనడానికి వయస్సు 18+ ఉండాలి. కంటెంట్ అంతా కేవలం నేర్చుకునేందుకు మాత్రమే.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.info').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    document.getElementById('ctaBtn').addEventListener('click', function() {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Subscribe');
+      }
+    });
+  </script>
+</body>
+</html>
